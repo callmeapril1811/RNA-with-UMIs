@@ -204,3 +204,30 @@ done
 htseq-count -f bam -r pos -s no -i gene_id "$bam_file" "$gtf_file" > "${output_dir}/${sample}_counts.txt"
 ```
 
+# Trinity de novo assembly
+[Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki) assembles transcript sequences from Illumina RNA-Seq data.
+
+**Input**: transcript(.fastq/.fq)
+
+**Output**: transcriptome(.bam)
+
+> Before running Trinity, make sure everything is preprocessed and cleanred.
+> 
+> Trinity conda environment can be activated using ```conda activate trinity```
+>
+> To use mutltiple input files, easiest way is to write them altogether, seperate by commas, not spaces. See example below:
+>
+> You can use fastq file that is gunzipped
+
+```bash
+Trinity \
+  --seqType fq \
+  --max_memory 200G \
+  --CPU 16 \
+  --left /folder/A_read1.fastq,/folder/B_read1.fastq,/folder/C_read1.fastq \
+  --right /folder/A_read2.fastq,/folder/B_read2.fastq,/folder/C_read2.fastq \
+  --output [path/to/output/folder]
+```
+
+
+
