@@ -207,6 +207,10 @@ htseq-count -f bam -r pos -s no -i gene_id "$bam_file" "$gtf_file" > "${output_d
 # Trinity de novo assembly
 [Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki) assembles transcript sequences from Illumina RNA-Seq data.
 
+> **Important: When running programs that takes longer, use [screen](https://www.geeksforgeeks.org/linux-unix/screen-command-in-linux-with-examples/) for better background workflow control, simply start a screeen session by ```screen -S program_name_date```**
+> 
+> **After you make sure that your program is running correctly, you can exist out a screen session by ctrl+a then d; to reconnect to your previous screen session, use ```screen -ls``` to list screen session ID, and ```screen -X ID``` to reconnect**
+
 **Input**: transcript(.fastq/.fq)
 
 **Output**: transcriptome(.bam)
